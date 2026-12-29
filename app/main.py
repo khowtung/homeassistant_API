@@ -21,7 +21,7 @@ load_dotenv()
 
 HA_URL = os.getenv("HA_URL", "http://10.2.7.245:8123").rstrip("/")
 HA_TOKEN = os.getenv("HA_TOKEN")
-TABLE_NAME = "tc301"
+TABLE_NAME = os.getenv("PG_TABLE", "air_quality")
 LOG_FILE = "error.log"
 POLL_INTERVAL_SECONDS = max(1.0, float(os.getenv("POLL_INTERVAL_SECONDS", "2")))
 AQI_WINDOW_SIZE = 12

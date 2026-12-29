@@ -1,6 +1,6 @@
 # IAQM-129W Air Quality API (TC2-301)
 
-FastAPI service สำหรับดึงข้อมูลคุณภาพอากาศจาก `Inkbird IAQM-129-W` ผ่าน Home Assistant, บันทึกลง PostgreSQL ทุก 5 นาที (ตาราง `tc301`) และให้บริการ REST API / WebSocket
+FastAPI service สำหรับดึงข้อมูลคุณภาพอากาศจาก `Inkbird IAQM-129-W` ผ่าน Home Assistant, บันทึกลง PostgreSQL ทุก 5 นาที (DB `tc301_g2`, ตาราง `air_quality`) และให้บริการ REST API / WebSocket
 
 ## โครงสร้างโฟลเดอร์
 
@@ -31,7 +31,7 @@ nano .env
 docker compose -f docker/docker-compose.yml --env-file .env up -d --build
 ```
 
-- PostgreSQL (`db`) และตาราง `tc301` จะถูกสร้างให้อัตโนมัติตอนเริ่มระบบ
+- PostgreSQL (`db`) และตาราง `air_quality` (กำหนดผ่าน `PG_TABLE`) จะถูกสร้างให้อัตโนมัติตอนเริ่มระบบ
 - ดู log การทำงาน:
   ```bash
   docker compose -f docker/docker-compose.yml --env-file .env logs -f api
@@ -53,10 +53,10 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 ## Export ข้อมูลเป็น `.csv` สำหรับเทรนโมเดล
 
 ```bash
-# Export ทั้งตาราง tc301 (เรียงจากเก่า -> ใหม่)
+# Export ทั้งตาราง air_quality (เรียงจากเก่า -> ใหม่)
 docker compose -f docker/docker-compose.yml --env-file .env exec -T db \
-  psql -U postgres -d <PG_DB> -c "\copy (SELECT * FROM tc301 ORDER BY ts ASC) TO STDOUT WITH CSV HEADER" \
-  > tc301_data.csv
+  psql -U postgres -d tc301_g2 -c "\copy (SELECT * FROM air_quality ORDER BY ts ASC) TO STDOUT WITH CSV HEADER" \
+  > air_quality_data.csv
 ```
 
 ## API Endpoints

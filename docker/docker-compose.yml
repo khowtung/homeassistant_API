@@ -4,14 +4,14 @@ services:
     container_name: tc301_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${PG_DB:-air_quality}
+      POSTGRES_DB: ${PG_DB:-tc301_g2}
       POSTGRES_USER: ${PG_USER:-postgres}
       POSTGRES_PASSWORD: ${PG_PASSWORD:?PG_PASSWORD must be set in .env}
       TZ: Asia/Bangkok
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-postgres} -d ${PG_DB:-air_quality}"]
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-postgres} -d ${PG_DB:-tc301_g2}"]
       interval: 5s
       timeout: 5s
       retries: 10
