@@ -452,7 +452,14 @@ async def websocket_air_quality(websocket: WebSocket):
 
 
 if __name__ == "__main__":
+    import sys
+    from pathlib import Path
     import uvicorn
 
+    project_root = str(Path(__file__).resolve().parent.parent)
+    if project_root not in sys.path:
+        sys.path.insert(0, project_root)
+
     reload_enabled = os.getenv("UVICORN_RELOAD", "false").lower() == "true"
-    uvicorn.run("Main:app", host="0.0.0.0", port=8000, reload=reload_enabled)
+    target = "app.main:app" if reload_enabled else app
+    uvicorn.run(target, host="0.0.0.0", port=8000, reload=reload_enabled)

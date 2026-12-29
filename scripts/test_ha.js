@@ -1,6 +1,6 @@
 // Legacy test script — ใช้ environment variables แทนการ hardcode token
 // ตัวอย่างการรัน (PowerShell):
-//   $env:HA_URL="http://10.2.7.245:8123"; $env:HA_TOKEN="<your_token>"; node Node.js
+//   $env:HA_URL="http://10.2.7.245:8123"; $env:HA_TOKEN="<your_token>"; node scripts/test_ha.js
 
 const HA_URL = (process.env.HA_URL || 'http://10.2.7.245:8123').replace(/\/+$/, '');
 const TOKEN = process.env.HA_TOKEN;

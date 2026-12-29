@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tc301_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DB:-air_quality}
+      POSTGRES_USER: ${PG_USER:-postgres}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?PG_PASSWORD must be set in .env}
+      TZ: Asia/Bangkok
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-postgres} -d ${PG_DB:-air_quality}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # เปิดบรรทัดด้านล่างเฉพาะถ้าต้องการเชื่อม pgAdmin / DBeaver จากเครื่อง server เอง
+    # ports:
+    #   - "127.0.0.1:5432:5432"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: tc301_air_quality_api
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      PG_HOST: db
+      PG_PORT: 5432
+      UVICORN_RELOAD: "false"
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pg_data:

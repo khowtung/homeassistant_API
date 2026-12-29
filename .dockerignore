@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+.vscode
+docs
+AGENTS.md
+docker
+scripts
+__pycache__
+**/__pycache__
+*.py[cod]
+*.log
+.venv
+venv
+README.md
