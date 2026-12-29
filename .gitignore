@@ -1,3 +1,7 @@
+# Local docs & AI context (keep out of Git)
+docs/
+AGENTS.md
+
 # Secrets & environment
 .env
 .env.*
