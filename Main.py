@@ -53,7 +53,7 @@ HEADERS = {
     "Content-Type": "application/json",
 }
 
-print(f"Starting IAQM-129W Air Quality API with HA_URL={HA_URL}, POLL_INTERVAL_SECONDS={POLL_INTERVAL_SECONDS}, CORS_ORIGINS={CORS_ORIGINS}")
+
 # ตั้งค่า Logging (thread-safe + rotating log กัน error.log โตไม่หยุด)
 logger = logging.getLogger("iaqm129w")
 logger.setLevel(logging.INFO)
